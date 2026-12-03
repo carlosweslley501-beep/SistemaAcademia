@@ -1,5 +1,5 @@
 
-package br.edu.poo.m0032.Service;
+package br.edu.poo.m0032.service;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -10,7 +10,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-public class ViaCepService {
+public class ViaCepservice {
 
     public static JsonObject buscarEndereco(String cep) {
 

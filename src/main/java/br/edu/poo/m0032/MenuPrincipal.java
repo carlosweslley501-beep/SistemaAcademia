@@ -5,7 +5,7 @@ import br.edu.poo.m0032.dao.AlunoDAO;
 import br.edu.poo.m0032.dao.AvaliacaoFisicaDAO;
 import br.edu.poo.m0032.model.Aluno;
 import br.edu.poo.m0032.model.AvaliacaoFisica;
-import br.edu.poo.m0032.Service.ViaCepService;
+import br.edu.poo.m0032.service.ViaCepservice;
 
 import com.google.gson.JsonObject;
 
@@ -114,7 +114,7 @@ public class MenuPrincipal {
             return;
         }
 
-        JsonObject endereco = ViaCepService.buscarEndereco(cep);
+        JsonObject endereco = ViaCepservice.buscarEndereco(cep);
 
         if (endereco == null) {
             System.out.println("CEP não encontrado ou serviço indisponível!");
