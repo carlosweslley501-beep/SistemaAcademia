@@ -1,59 +1,78 @@
+# Sistema de Gerenciamento de Academia
 
-# Sitemap de Reconcilement de Academia
+Sistema desenvolvido em Java para gerenciar alunos e avaliações físicas de uma academia, utilizando banco de dados MySQL e integração com a API ViaCEP.
 
 ## 1. Sobre o projeto
 
-Sitemap deconvolve em Java para gerenciar alunos e lavalieres FriCAS de uma academia.
+O Sistema de Gerenciamento de Academia foi desenvolvido como projeto acadêmico para praticar conceitos de Programação Orientada a Objetos (POO), operações CRUD, conexão com banco de dados e consumo de API externa.
 
-O projeto utilize programmable orientada a objets, Banco de dados MySQL, JDBC e integrate com a API ViaCEP.
+O sistema permite cadastrar, consultar, atualizar e excluir alunos e avaliações físicas por meio de um menu interativo no terminal.
 
 ## 2. Funcionalidades
 
-### Cadastro de alunos
-- Cadastrar alunos.
-- Lister alunos.
-- buscar aluno por ID.
-- Actualizer dados.
-- Exclusive alunos.
-- Consultar endereço automaticamente pelo CEP.
+### Gerenciamento de alunos
 
-### Lavalieres FriCAS
-- Cadastrar lavalieres.
-- Lister lavalieres.
-- buscar avaliação por ID.
-- Actualizer lavalieres.
-- Exclusive lavalieres.
+- Cadastrar alunos.
+- Listar todos os alunos.
+- Buscar aluno pelo ID.
+- Atualizar dados de um aluno.
+- Excluir aluno.
+
+### Gerenciamento de avaliações físicas
+
+- Cadastrar avaliação física para um aluno.
+- Listar avaliações físicas.
+- Buscar avaliação pelo ID.
+- Atualizar avaliação física.
+- Excluir avaliação física.
 - Calcular automaticamente o IMC.
 
-## 3. Technologist utilization
+### Integração com API externa
+
+O sistema utiliza a API ViaCEP para consultar o endereço do aluno a partir do CEP informado.
+
+## 3. Tecnologias utilizadas
 
 - Java 21
 - Maven
 - MySQL
 - JDBC
-- MySQL Connector/J
 - Gson
 - API ViaCEP
 - IntelliJ IDEA
 
-## 4. Requisites para executar
+## 4. Estrutura do banco de dados
 
-Antes de initscr, install:
+O projeto utiliza o banco de dados `sistema_academia`, composto por duas tabelas relacionadas:
 
-1. Java JDK 21.
-2. MySQL Server.
-3. IntelliJ IDEA.
-4. Maven (ou utilize o Maven integrate ao IntelliJ).
+**Tabela `alunos`**
 
-## 5. Configuration do Banco de dados
+Armazena os dados pessoais e o endereço dos alunos.
 
-Abra o MySQL Workbench e execute:
+**Tabela `avaliacoes_fisicas`**
+
+Armazena os dados das avaliações físicas, incluindo peso, altura, IMC, data e observações.
+
+### Relacionamento
+
+Um aluno pode possuir várias avaliações físicas. Cada avaliação pertence a um único aluno.
+
+Relacionamento: **1 para N (um para muitos).**
+
+## 5. Configuração do banco de dados
+
+Antes de executar o sistema, é necessário ter o MySQL instalado.
+
+Crie o banco de dados:
 
 ```sql
 CREATE DATABASE sistema_academia;
-
 USE sistema_academia;
+```
 
+Crie a tabela de alunos:
+
+```sql
 CREATE TABLE alunos (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -66,7 +85,11 @@ CREATE TABLE alunos (
     cidade VARCHAR(100),
     estado VARCHAR(2)
 );
+```
 
+Crie a tabela de avaliações físicas:
+
+```sql
 CREATE TABLE avaliacoes_fisicas (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     peso DOUBLE NOT NULL,
@@ -82,103 +105,127 @@ CREATE TABLE avaliacoes_fisicas (
 );
 ```
 
-## 6. Configuration do arquivo .env
+## 6. Configuração do arquivo .env
 
-Na pasta principal do projeto, crie um arquivo chamois `.env`.
+Na pasta principal do projeto, crie um arquivo chamado `.env`.
 
-Configure:
+Adicione as configurações da conexão com o banco:
 
-```env
+```dotenv
 DB_URL=jdbc:mysql://localhost:3306/sistema_academia
 DB_USER=root
 DB_PASSWORD=
 ```
 
-A senha dev corresponder à senha configurada no MySQL do computation.
+No campo `DB_PASSWORD`, informe a senha configurada no seu MySQL. Se o banco não possuir senha, deixe o campo vazio.
 
-O arquivo `.env.example` contém um exemplo de configuration. O arquivo `.env` não dev ser enviado ao GitHub.
+O arquivo `.env` contém configurações locais e não deve ser enviado ao GitHub.
 
-## 7. Como abrir o projeto
+O projeto também disponibiliza o arquivo `.env.example` como modelo de configuração.
 
-1. Baixe ou clone o repositório do GitHub.
-2. Abra o IntelliJ IDEA.
-3. Clique em Open.
-4. Selection a pasta `SistemaAcademia`.
-5. Aguarde o Maven baixar as dependence.
-6. Verifier se o arquivo `.env` Esta configurado corretamente.
+## 7. Como executar o projeto
 
-## 8. Como executar o sistema
+1. Instale o JDK 21.
+2. Instale o MySQL Server.
+3. Abra o projeto no IntelliJ IDEA.
+4. Crie o banco de dados e as tabelas utilizando os comandos SQL deste README.
+5. Configure o arquivo `.env`.
+6. Aguarde o Maven carregar as dependências.
+7. Execute a classe `MenuPrincipal.java`.
 
-1. No IntelliJ, abra `src/main/java`.
-2. Access o pacote `br.edu.poo.m0032`.
-3. Abra a classe `MenuPrincipal.java`.
-4. Clique no bot verde de executor ao lado do methods `main`.
-5. eScholar Run.
-6. O menu será presentation no console.
+## 8. Menu principal
 
-## 9. Menu do sistema
+Ao executar o programa, será apresentado o seguinte menu:
 
-O sistema apresenta as integuments opções:
+```text
+===== SISTEMA DE GERENCIAMENTO DE ACADEMIA =====
 
-1. Cadastrar aluno.
-2. Lister alunos.
-3. buscar aluno por ID.
-4. Actualizer aluno.
-5. Exclusive aluno.
-6. Cadastrar avaliação física.
-7. Lister lavalieres FriCAS.
-8. buscar avaliação por ID.
-9. Actualizer avaliação.
-10. Exclusive avaliação.
-0. Sair.
+1 - Cadastrar aluno
+2 - Listar alunos
+3 - Buscar aluno por ID
+4 - Atualizar aluno
+5 - Excluir aluno
 
-## 10. Integrate com API ViaCEP
+6 - Cadastrar avaliação física
+7 - Listar avaliações físicas
+8 - Buscar avaliação por ID
+9 - Atualizar avaliação física
+10 - Excluir avaliação física
 
-O sistema utilize a API ViaCEP para consultar endereços travels do CEP informado no cadastro do aluno.
+0 - Sair
+```
 
-A consulta retorna informants como:
-- Rua.
-- Barrio.
-- Cidade.
-- Estado.
+O usuário escolhe uma opção e informa os dados solicitados pelo sistema.
 
-Documentação: https://viacep.com.br/
+## 9. Validações
 
-## 11. Structural do projeto
+O sistema possui validações básicas para evitar o cadastro de informações incorretas, incluindo:
+
+- Nome obrigatório.
+- CPF com 11 dígitos e rejeição de sequências com todos os números iguais.
+- Validação básica do formato do e-mail.
+- CEP com 8 dígitos.
+- Consulta do CEP na API ViaCEP.
+- Peso maior que zero.
+- Altura maior que zero e limitada a 3 metros.
+- Identificação dos registros pelo ID.
+- Confirmação antes da exclusão de registros.
+
+## 10. Organização do projeto
 
 ```text
 SistemaAcademia/
+│
 ├── src/
 │   └── main/
 │       └── java/
-│           └── br/edu/poo/m0032/
-│               ├── MenuPrincipal.java
-│               ├── model/
-│               ├── database/
-│               ├── dao/
-│               └── service/
-├── .env
+│           └── br/
+│               └── edu/
+│                   └── poo/
+│                       └── m0032/
+│                           ├── database/
+│                           │   └── Conexao.java
+│                           │
+│                           ├── model/
+│                           │   ├── Aluno.java
+│                           │   └── AvaliacaoFisica.java
+│                           │
+│                           ├── dao/
+│                           │   ├── AlunoDAO.java
+│                           │   └── AvaliacaoFisicaDAO.java
+│                           │
+│                           ├── service/
+│                           │   └── ViaCepService.java
+│                           │
+│                           ├── MenuPrincipal.java
+│                           └── TesteConexao.java
+│
 ├── .env.example
 ├── .gitignore
 ├── pom.xml
 └── README.md
 ```
 
-## 12. Re lamentation entre as entities
+## 11. Banco de dados e persistência
 
-O sistema possum duas entities relational:
+A persistência dos dados é realizada utilizando JDBC, permitindo que o sistema execute operações SQL diretamente no MySQL.
 
-- Aluno.
-- AvaloniaFisica.
+As classes DAO são responsáveis pelas operações de cadastro, consulta, atualização e exclusão dos registros.
 
-Um aluno pode possuir várias avaliações físicas, estabelecendo um relacionamento de um para quits (1:N).
+## 12. API externa
 
-## 13. Segura
+O sistema utiliza a API pública ViaCEP para consultar informações de endereço.
 
-As credentials locals do Banco de dados ficam no arquivo `.env`, que Esta protege pelo `.gitignore`.
+Documentação: https://viacep.com.br/
 
-O arquivo `.env.example` é disposability para orientar a configuration do ambient.
+## 13. Autor
 
-## 14. autor
+Projeto acadêmico desenvolvido para a disciplina de Programação Orientada a Objetos.
 
-projeto academic deconvolve para a disciplina de Programmable Orientada a Objets (POO).
+**Aluno:** Carlos Weslley
+
+**Linguagem:** Java
+
+**Banco de dados:** MySQL
+
+**IDE:** IntelliJ IDEA
